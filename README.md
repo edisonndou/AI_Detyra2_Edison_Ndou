@@ -8,11 +8,14 @@ Në PowerShell, nga dosja e detyrës, përdor Python 3.10 ose më të ri. Vetëm
 
 ```powershell
 python -m pip install -r requirements.txt
-python blocked_queens.py
-python seating_sat.py --dimacs tavolinat.cnf
-python killer_sudoku.py
-python torso.py --output pareto.json
+python 01_blocked_queens/blocked_queens.py
+python 02_seating_sat/seating_sat.py --dimacs 02_seating_sat/tavolinat.cnf
+python 03_killer_sudoku/killer_sudoku.py
+python 04_torso_decompositions/torso.py --output 04_torso_decompositions/pareto.json
 ```
+
+Çdo problem ka dosjen e vet me programin dhe skedarët përkatës. Raportet Pareto
+ruajnë çdo `decision_vector` si listë numrash në një rresht, me pragun në fund.
 
 ## 1. Blocked N-Queens me A*
 
@@ -85,7 +88,7 @@ Të dyja metodat nisin me renditjen greedy të shkallës minimale dhe përdorin 
 
 Për çdo permutim, një kalim nga fundi llogarit gjerësinë për të gjithë pragjet. Udhëzuesi i kërkimit është minimumi i `(α·w(t) + (1−α)·t)/n`, me disa pesha `α`. Arkivi ruan kandidatët më të mirë për çdo prag nga të gjitha renditjet e vizituara dhe raporton frontin e padominuar. Çdo metodë përdor të njëjtin buxhet dhe numri fillestar `--seed` e bën kërkimin të riprodhueshëm.
 
-`torso_demo.gr` është grafi ilustrues me 10 nyje nga përshkrimi i ESA-s. Ky graf është pemë. Eliminimi i gjetheve jep pikën `(w,t)=(1,0)`. Një torso me të paktën dy nyje të mbetura nga një graf i lidhur ka ende një brinjë pas plotësimeve, ndaj gjerësia zero arrihet vetëm në `(0,9)`. Këto janë dy pikat e frontit optimal të këtij shembulli. Për grafet e tjera metodat japin përafrim të frontit. Për një instancë zyrtare shkarko skedarin `.gr` nga të dhënat e ESA-s dhe ekzekuto, p.sh., `python torso.py easy.gr --steps 300 --seed 42 --output pareto.json`.
+`torso_demo.gr` është grafi ilustrues me 10 nyje nga përshkrimi i ESA-s. Ky graf është pemë. Eliminimi i gjetheve jep pikën `(w,t)=(1,0)`. Një torso me të paktën dy nyje të mbetura nga një graf i lidhur ka ende një brinjë pas plotësimeve, ndaj gjerësia zero arrihet vetëm në `(0,9)`. Këto janë dy pikat e frontit optimal të këtij shembulli. Për grafet e tjera metodat japin përafrim të frontit. Për një instancë zyrtare shkarko skedarin `.gr` nga të dhënat e ESA-s dhe ekzekuto, p.sh., `python 04_torso_decompositions/torso.py easy.gr --steps 300 --seed 42 --output 04_torso_decompositions/pareto.json`.
 
 Burimet: [specifikimi SpOC 3 nga ESA](https://github.com/esa/SpOC3/tree/main/Challenge%201%20Torso%20Decompositions) dhe [instancat zyrtare](https://github.com/esa/SpOC3/tree/main/Challenge%201%20Torso%20Decompositions/data).
 
@@ -162,7 +165,7 @@ Skedari `esa_easy.gr` është instanca zyrtare me **1 357 nyje** dhe **2 280 bri
 Në rreshtin e fundit, për çdo rritje të pragut me 1, gjerësia dhe madhësia e torsos ulen me 1. Skedari `pareto_esa_small.json` përmban të 21 pikat dhe vektorët përkatës të vendimit.
 
 ```powershell
-python torso.py esa_easy.gr --steps 150 --seed 42 --output pareto_esa_small.json
+python 04_torso_decompositions/torso.py 04_torso_decompositions/esa_easy.gr --steps 150 --seed 42 --output 04_torso_decompositions/pareto_esa_small.json
 ```
 
 Dorëzimi përmban gjithashtu `pareto_demo.json` për grafin ilustrues dhe `tavolinat.cnf` për formulën SAT të shembullit me 100 mysafirë.

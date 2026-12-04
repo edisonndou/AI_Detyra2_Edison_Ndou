@@ -136,6 +136,22 @@ def search(graph, method, budget, rng):
     return archive.front()
 
 
+def format_report(front, vertex_count):
+    points = []
+    for width, cutoff, order in front:
+        fields = {
+            "width": width,
+            "threshold": cutoff,
+            "torso_size": vertex_count - cutoff,
+            "decision_vector": [*order, cutoff],
+        }
+        lines = ",\n".join(
+            f"    {json.dumps(name)}: {json.dumps(value)}" for name, value in fields.items()
+        )
+        points.append("  {\n" + lines + "\n  }")
+    return "[\n" + ",\n".join(points) + "\n]" if points else "[]"
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("graph", type=Path, nargs="?", default=Path(__file__).with_name("torso_demo.gr"))
@@ -158,10 +174,7 @@ def main():
             print(f"{method.__name__}: {[(width, cutoff) for width, cutoff, _ in front]}")
             for _, _, order in front:
                 combined.evaluate(order)
-        result = [{"width": width, "threshold": cutoff, "torso_size": len(graph) - cutoff,
-                   "decision_vector": [*order, cutoff]}
-                  for width, cutoff, order in combined.front()]
-        report = json.dumps(result, indent=2)
+        report = format_report(combined.front(), len(graph))
         if args.output:
             args.output.write_text(report + "\n", encoding="utf-8")
         else:
